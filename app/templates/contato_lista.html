@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %} 
+    <div class="container">     
+        {% include 'nave.html' %}
+            <div class="row mt-4">
+                <h3>Lista de contatos</h3>
+
+                <form method="get" class="row">
+                    <div class="col-9"?>
+                        <input type="text" name="pesquisa" class="form-control">
+
+                    </div>
+                    <div class="col-3">
+                        <button typer="submit" class="btn btn-primary">Pesquisar</button>
+                        
+                    </div>
+                </form>
+                <div class="col-12">
+                    <table table class="table">
+                        <thead>
+                            <tr>
+                                <th>nome</th>
+                                <th>email</th>
+                                <th>assunto</th>
+                                <th>Respondido</th>
+                            </tr>
+                        </thead>
+                        <body>
+                            {% for linha in context ['dados'] %}
+                            <tr>
+                                <td>{{linha.nome}}</td>
+                                <td>{{linha.email}}</td>
+                                <td>{{linha.assunto}}</td>
+                                <td>{{linha.Respondido}}</td>
+                                <td>
+                                    {% if linha.Respondido == 1%}
+                                        SIM
+                                    {% else %}
+                                        NAO
+                                    {% endif %}
+                                </td>
+                                <td><a href="{{url_for('contatoDetail', id=linha.id)}}"><img src="{{url_for('static', filename='img/poggers1.png')}}" style = "width: 40px;" ></a></td>
+                            </tr>
+                            {% endfor %}
+                        </body>
+                    </table>
+                    </div>
+                </div>
+            </div>
+                
+            
+        </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+{% endblock %}
